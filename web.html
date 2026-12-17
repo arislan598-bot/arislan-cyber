@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARISLAN-CYBER 2.0</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    min-height:100vh;
+    background:#020805;
+    color:#00ff66;
+    font-family:Consolas,monospace;
+}
+
+canvas{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:-1;
+    opacity:.25;
+}
+
+.container{
+    width:95%;
+    max-width:950px;
+    margin:35px auto;
+    padding:25px;
+    background:rgba(2,12,7,.94);
+    border:1px solid #00ff66;
+    border-radius:15px;
+    box-shadow:0 0 25px #00ff6644;
+}
+
+h1{
+    text-align:center;
+    text-shadow:0 0 15px #00ff66;
+}
+
+.subtitle{
+    text-align:center;
+    color:#8affad;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    margin:9px 0;
+    background:#020805;
+    border:1px solid #00ff66;
+    border-radius:7px;
+    color:#00ff66;
+    outline:none;
+}
+
+button{
+    padding:13px;
+    background:#00ff66;
+    border:0;
+    border-radius:7px;
+    color:#001b09;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#aaffc5;
+    box-shadow:0 0 12px #00ff66;
+}
+
+.full{width:100%}
+
+.card{
+    border:1px solid #00ff66;
+    border-radius:10px;
+    padding:17px;
+    margin:14px 0;
+    background:#06150c;
+}
+
+.gold{
+    color:gold;
+    border-color:gold;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:12px;
+}
+
+.badge{
+    display:inline-block;
+    border:1px solid #00ff66;
+    padding:5px 12px;
+    border-radius:20px;
+}
+
+#dashboard,#king{display:none}
+
+#terminal{
+    height:180px;
+    overflow:auto;
+    background:#000;
+    border:1px solid #00ff66;
+    padding:12px;
+    text-align:left;
+    font-size:13px;
+}
+
+.green{color:#00ff66}
+.goldText{color:gold}
+.small{font-size:12px;color:#80c995}
+
+@media(max-width:500px){
+    .container{padding:16px;margin:15px auto}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="container">
+
+<h1>ARISLAN-CYBER</h1>
+<p class="subtitle">WELCOME TO MATRIX CYBER SYSTEM</p>
+
+<p style="text-align:center">
+<span class="badge">VERSION 2.0</span>
+<span class="badge">SYSTEM ONLINE</span>
+</p>
+
+<!-- LOGIN -->
+
+<div id="login" class="card">
+
+<h2>🔐 LOGIN SYSTEM</h2>
+
+<input id="username" placeholder="Enter your name">
+
+<input id="password" type="password"
+placeholder="Enter your password">
+
+<button class="full" onclick="login()">ACCESS SYSTEM</button>
+
+<p id="message"></p>
+
+<p class="small">
+Demo loyiha. Har bir foydalanuvchi o‘z ismi va parolini kiritishi mumkin.
+</p>
+
+</div>
+
+<!-- NORMAL USER -->
+
+<div id="dashboard">
+
+<h2>WELCOME TO SYSTEM</h2>
+<p id="welcome"></p>
+
+<div class="grid">
+
+<div class="card">
+<h3>🛡️ SECURITY</h3>
+<p>Security laboratory</p>
+<button class="full" onclick="passwordCheck()">PASSWORD TEST</button>
+</div>
+
+<div class="card">
+<h3>🌐 BROWSER INFO</h3>
+<p id="browser"></p>
+<button class="full" onclick="deviceInfo()">DEVICE INFO</button>
+</div>
+
+<div class="card">
+<h3>💻 TERMINAL</h3>
+<p>Demo terminal</p>
+<button class="full" onclick="terminalCommand()">OPEN TERMINAL</button>
+</div>
+
+</div>
+
+<div class="card">
+<h3>👤 USER PROFILE</h3>
+<p id="profile"></p>
+</div>
+
+<button class="full" onclick="logout()">LOGOUT</button>
+
+</div>
+
+<!-- KING ADMIN -->
+
+<div id="king">
+
+<h2 class="goldText">👑 SHOH ADMIN PANEL</h2>
+
+<p class="goldText">ADMIN MODE ACTIVATED</p>
+
+<div class="grid">
+
+<div class="card gold">
+<h3>👑 KING STATUS</h3>
+<p>SUPER ADMIN</p>
+<span class="badge">ACTIVE</span>
+</div>
+
+<div class="card gold">
+<h3>⚙️ ADMIN PANEL</h3>
+<p>Admin: <span id="adminName"></span></p>
+<p>System: ONLINE</p>
+</div>
+
+<div class="card gold">
+<h3>📊 SYSTEM DASHBOARD</h3>
+<p>Session: ACTIVE</p>
+<p>Version: 2.0</p>
+</div>
+
+<div class="card gold">
+<h3>💻 CYBER TOOLS</h3>
+<button class="full" onclick="passwordCheck()">PASSWORD TEST</button>
+<button class="full" onclick="terminalCommand()">TERMINAL</button>
+<button class="full" onclick="deviceInfo()">DEVICE INFO</button>
+</div>
+
+</div>
+
+<div class="card gold">
+<h3>🖥️ MATRIX TERMINAL</h3>
+<div id="terminal">
+<p>> ARISLAN-CYBER SYSTEM STARTED</p>
+<p>> STATUS: ONLINE</p>
+<p>> WAITING FOR COMMAND...</p>
+</div>
+<input id="command" placeholder="Enter demo command">
+<button class="full" onclick="runCommand()">EXECUTE</button>
+</div>
+
+<div class="card gold">
+<h3>📡 SYSTEM INFORMATION</h3>
+<p id="systemInfo">SYSTEM READY</p>
+<button class="full" onclick="showSystem()">REFRESH INFO</button>
+</div>
+
+<button class="full" onclick="logout()">LOGOUT</button>
+
+</div>
+
+<p class="small" style="text-align:center">
+ARISLAN-CYBER 2.0 | MATRIX EDITION
+</p>
+
+</div>
+
+<script>
+
+// MATRIX ANIMATION
+
+const canvas=document.getElementById("matrix");
+const ctx=canvas.getContext("2d");
+
+let columns,drops;
+
+function resizeMatrix(){
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+    columns=Math.floor(canvas.width/16);
+    drops=Array(columns).fill(1);
+}
+
+function drawMatrix(){
+    ctx.fillStyle="rgba(0,0,0,0.08)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="#00ff66";
+    ctx.font="15px monospace";
+
+    for(let i=0;i<drops.length;i++){
+        const char=String.fromCharCode(
+            0x30A0+Math.random()*96
+        );
+        ctx.fillText(char,i*16,drops[i]*16);
+
+        if(drops[i]*16>canvas.height && Math.random()>.975){
+            drops[i]=0;
+        }
+        drops[i]++;
+    }
+}
+
+resizeMatrix();
+window.addEventListener("resize",resizeMatrix);
+setInterval(drawMatrix,45);
+
+// LOGIN SYSTEM
+
+const KING_PASSWORD="cyber";
+
+function login(){
+
+    const name=document.getElementById("username").value.trim();
+    const password=document.getElementById("password").value;
+    const message=document.getElementById("message");
+
+    if(!name || !password){
+        message.textContent="ERROR: ENTER NAME AND PASSWORD";
+        return;
+    }
+
+    document.getElementById("login").style.display="none";
+
+    if(password===KING_PASSWORD){
+
+        document.getElementById("king").style.display="block";
+        document.getElementById("adminName").textContent=name;
+
+    }else{
+
+        document.getElementById("dashboard").style.display="block";
+        document.getElementById("welcome").textContent="WELCOME, "+name;
+        document.getElementById("profile").textContent="Username: "+name;
+        document.getElementById("browser").textContent=navigator.language;
+
+    }
+}
+
+// PASSWORD CHECKER
+
+function passwordCheck(){
+
+    const p=prompt("Enter a password to test:");
+
+    if(p===null || p==="") return;
+
+    let score=0;
+
+    if(p.length>=8) score++;
+    if(/[A-Z]/.test(p)) score++;
+    if(/[a-z]/.test(p)) score++;
+    if(/[0-9]/.test(p)) score++;
+    if(/[^A-Za-z0-9]/.test(p)) score++;
+
+    let result=[
+        "VERY WEAK",
+        "WEAK",
+        "MEDIUM",
+        "GOOD",
+        "STRONG",
+        "VERY STRONG"
+    ];
+
+    alert("PASSWORD STRENGTH: "+result[score]);
+}
+
+// TERMINAL
+
+function terminalCommand(){
+
+    document.getElementById("terminal").scrollIntoView({
+        behavior:"smooth"
+    });
+
+}
+
+function runCommand(){
+
+    const input=document.getElementById("command");
+    const terminal=document.getElementById("terminal");
+    const cmd=input.value.trim().toLowerCase();
+
+    if(!cmd)return;
+
+    const line=document.createElement("p");
+    line.textContent="> "+cmd;
+    terminal.appendChild(line);
+
+    const output=document.createElement("p");
+
+    if(cmd==="help"){
+        output.textContent="Commands: help, status, version, clear, hello";
+    }else if(cmd==="status"){
+        output.textContent="SYSTEM STATUS: ONLINE";
+    }else if(cmd==="version"){
+        output.textContent="ARISLAN-CYBER VERSION 2.0";
+    }else if(cmd==="hello"){
+        output.textContent="HELLO, CYBER USER!";
+    }else if(cmd==="clear"){
+        terminal.innerHTML="";
+        input.value="";
+        return;
+    }else{
+        output.textContent="Unknown command. Type help.";
+    }
+
+    terminal.appendChild(output);
+    input.value="";
+    terminal.scrollTop=terminal.scrollHeight;
+}
+
+// DEVICE INFO
+
+function deviceInfo(){
+
+    alert(
+        "Browser: "+navigator.userAgent+
+        "\nLanguage: "+navigator.language+
+        "\nPlatform: "+navigator.platform
+    );
+
+}
+
+// SYSTEM INFO
+
+function showSystem(){
+
+    document.getElementById("systemInfo").textContent=
+    "STATUS: ONLINE | VERSION: 2.0 | BROWSER: "+
+    navigator.language;
+
+}
+
+// LOGOUT
+
+function logout(){
+
+    document.getElementById("king").style.display="none";
+    document.getElementById("dashboard").style.display="none";
+    document.getElementById("login").style.display="block";
+
+    document.getElementById("username").value="";
+    document.getElementById("password").value="";
+    document.getElementById("message").textContent="";
+}
+
+</script>
+
+</body>
+</html>
